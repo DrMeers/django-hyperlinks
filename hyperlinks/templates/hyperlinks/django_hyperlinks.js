@@ -31,11 +31,11 @@
 
             // Register buttons
             ed.addButton('link', {
-                title : 'django_hyperlinks.link_desc',
+                title : 'Add/Edit link',
                 cmd : 'mceDjangoHyperlinks'
             });
 
-            ed.addShortcut('ctrl+k', 'django_hyperlinks.link_desc',
+            ed.addShortcut('ctrl+k', 'Add/Edit link',
                            'mceDjangoHyperlinks');
             
             ed.onNodeChange.add(function(ed, cm, n, co) {

@@ -58,7 +58,8 @@ class Hyperlink(forms.Form):
         assert self.is_valid(), 'Invalid form!'
         # use raw data so we get ids, etc instead of objects
         # remove extraneous parameters from data
-        params = dict([(key, value) for (key, value) in self.data.items() if key in self.fields])
+        params = dict([(key, value) for (key, value) in self.data.items()
+                       if key in self.fields])
         return urlencode(params)
 
     def get_URL(self):

@@ -1,0 +1,32 @@
+{% extends "hyperlinks/popup_base.html" %}
+
+{% block body %}
+<script type="text/javascript">
+    var redirecting = false;
+    {% if not redirected %}
+    document.getElementById("class_choice").style.display = "none";
+    // redirect to appropriate pre-filled form if applicable
+    tinyMCEPopup.onInit.add(function() {
+	    var ed = tinyMCEPopup.editor;
+	    
+	    if (e = ed.dom.getParent(ed.selection.getNode(), 'A')) {
+	        var url = ed.dom.getAttrib(e, 'href');
+	        if(url){
+                parts = url.split('://');
+                if(parts.length == 2 && parts[0] == '{{ PROTOCOL_NAME }}'){
+                    document.location += parts[1] + '&_redirected=True';
+                    redirecting = true;
+                }
+	        }
+	    }
+        if(!redirecting){
+            document.getElementById("class_choice").style.display = "block";
+        }
+    });
+    {% endif %}
+</script>
+{% if not subclasses %}
+<p>Looks like you have no Hyperlink classes installed. Ask your administrator.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "hyperlinks/popup_base.html" %}
+
+{% block body %}
+[{{ url|safe }}]
+<script type="text/javascript">
+    url = "{{ url|safe }}";
+    var ed = tinyMCEPopup.editor, e, b;
+    
+    tinyMCEPopup.restoreSelection();
+    e = ed.dom.getParent(ed.selection.getNode(), 'A');
+
+    // Remove element if there is no href
+    if (!url) {
+	    if (e) {
+	        tinyMCEPopup.execCommand("mceBeginUndoLevel");
+	        b = ed.selection.getBookmark();
+	        ed.dom.remove(e, 1);
+	        ed.selection.moveToBookmark(b);
+	        tinyMCEPopup.execCommand("mceEndUndoLevel");
+	        tinyMCEPopup.close();
+	        //return;
+	    }
+    }
+
+    tinyMCEPopup.execCommand("mceBeginUndoLevel");
+    
+    // Create new anchor elements
+    if (e == null) {
+	    ed.getDoc().execCommand("unlink", false, null);
+	    //tinyMCEPopup.execCommand(
+        //    "CreateLink", false, "#mce_temp_url#", {skip_undo : 1});
+        //(above code from link doesn't work, below code from anchor does)
+        ed.execCommand('mceInsertContent', 0, ed.dom.createHTML('a', {
+            'href':'#mce_temp_url#'}, ''));
+	
+	    tinymce.each(ed.dom.select("a"), function(n) {
+	        if (ed.dom.getAttrib(n, 'href') == '#mce_temp_url#') {
+		        e = n;
+		        ed.dom.setAttribs(e, {href : url});
+	        }
+	    });
+    } else {
+	    ed.dom.setAttribs(e, {href : url});
+    }
+
+    {% if dynamic_content %}
+    e.innerHTML = "{{ dynamic_content|safe }}";
+    {% endif %}
+    
+    // Don't move caret if selection was image
+    if (e.childNodes.length != 1 || e.firstChild.nodeName != 'IMG') {
+	    ed.focus();
+	    ed.selection.select(e);
+	    ed.selection.collapse(0);
+	    tinyMCEPopup.storeSelection();
+    }
+    
+    tinyMCEPopup.execCommand("mceEndUndoLevel");
+    tinyMCEPopup.close();
+</script>
+{% endblock %}

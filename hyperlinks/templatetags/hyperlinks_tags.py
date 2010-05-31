@@ -4,7 +4,6 @@ from hyperlinks.utils import get_link_classes
 
 class HyperlinkClassesNode(template.Node):
     def __init__(self, var_name):
-        print "__init__", var_name
         self.var_name = var_name
     def render(self, context):
         context[self.var_name] = get_link_classes()

@@ -6,8 +6,7 @@ from django.utils.importlib import import_module
 from django.conf import settings
 import re
 
-pattern = re.compile(r'<a href="%s://(\w+)/\??([^"]*)">([^<]*)</a>' % \
-                         PROTOCOL_NAME)
+pattern = re.compile(r'<a href=(?P<escape>\\?)"%s://(?P<class_name>\w+)/\??(?P<query_string>[^"]*)\1">(?P<inner_html>[^<]*)</a>' % PROTOCOL_NAME, re.IGNORECASE)
 
 class NoSuchLinkClass(Exception):
     """ Class with requested name does not exist in HYPERLINK_CLASSES """
@@ -40,11 +39,14 @@ def get_link_class(class_name):
     raise NoSuchLinkClass, class_name
 
 def _render_link(match):
-    class_name, query_string, inner_html = match.groups()
+    data = match.groupdict()
     try:
-        cls = get_link_class(class_name)
-        link = cls(QueryDict(query_string))
-        return link.render(inner_html)
+        cls = get_link_class(data['class_name'])
+        link = cls(QueryDict(data['query_string']))
+        rendered = link.render(data['inner_html'])
+        if data['escape'] == '\\':
+            rendered = rendered.replace('"', '\\"', 2)
+        return rendered
     except: # NoSuchLinkClass, or perhaps invalid form assertion, etc.
         if settings.DEBUG:
             raise

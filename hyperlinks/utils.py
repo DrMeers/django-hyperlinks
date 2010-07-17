@@ -45,7 +45,9 @@ def _render_link(match):
         link = cls(QueryDict(data['query_string']))
         rendered = link.render(data['inner_html'])
         if data['escape'] == '\\':
-            rendered = rendered.replace('"', '\\"', 2)
+            # TODO: use smarter regex system to properly parse
+            # and handle escaping; this is an ugly hack that could break...
+            rendered = rendered.replace('"', '\\"')
         return rendered
     except: # NoSuchLinkClass, or perhaps invalid form assertion, etc.
         if settings.DEBUG:

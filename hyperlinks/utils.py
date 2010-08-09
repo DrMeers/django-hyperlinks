@@ -56,5 +56,6 @@ def _render_link(match):
             return match.group() # fail silently
 
 def render_links(string):
+    string = unicode(string, 'utf-8', errors='ignore')
     return pattern.sub(_render_link, string)
                

@@ -1,0 +1,10 @@
+{% extends "admin/content/richtext/init_tinymce.html" %}
+{# FeinCMS built-in RichTextContent compatibility #}
+{% block tinymce_script %}
+  {{ block.super }}
+  <script type="text/javascript">
+    {% include "hyperlinks/django_hyperlinks.js" %}
+  </script>
+{% endblock %}
+{% block buttons1 %}fullscreen,|,formatselect,|,bold,italic,|,sub,sup,|,bullist,numlist,|,anchor,link,unlink,linkbox,|,code{% endblock %}
+{% block plugins %}{{ block.super }},django_hyperlinks{% endblock %}

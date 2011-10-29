@@ -18,14 +18,14 @@
                     }
                     else return;
                 }
-                
+
                 ed.windowManager.open({
                     file : popup_url,
                     width : 480,
                     height : 400,
                     inline : 1
                 }, {
-//                    plugin_url : url
+//                    plugin_url : '{% url django_hyperlinks_tinymce.js %}'
                 });
             });
 
@@ -37,7 +37,7 @@
 
             ed.addShortcut('ctrl+k', 'Add/Edit link',
                            'mceDjangoHyperlinks');
-            
+
             ed.onNodeChange.add(function(ed, cm, n, co) {
                 cm.setDisabled('link', co && n.nodeName != 'A');
                 cm.setActive('link', n.nodeName == 'A' && !n.name);
@@ -51,12 +51,12 @@
 		            title : 'Insert link',
 		            onselect : function(v) {
                         tinyMCE.execCommand('mceDjangoHyperlinks', false, v);
-                        return false; // return to title 
+                        return false; // return to title
 		            }
 		        });
-                {% get_hyperlink_classes as linkclasses %}		        
+                {% get_hyperlink_classes as linkclasses %}
                 {% for linkclass in linkclasses %}
-		        linkbox.add('{{ linkclass.get_name }}', 
+		        linkbox.add('{{ linkclass.get_name }}',
                             '{{ linkclass.class_name }}');
 		        {% endfor %}
 		        return linkbox;
@@ -74,7 +74,7 @@
     });
 
     // Register plugin
-    tinymce.PluginManager.add('django_hyperlinks', 
+    tinymce.PluginManager.add('django_hyperlinks',
                               tinymce.plugins.DjangoHyperlinksPlugin);
 })();
 

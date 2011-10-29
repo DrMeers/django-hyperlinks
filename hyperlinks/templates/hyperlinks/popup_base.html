@@ -1,27 +1,25 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-  <title>Insert Link</title>
-  <script type="text/javascript" src="{{ TINYMCE_JS_ROOT }}tiny_mce_popup.js"></script>
-  <script type="text/javascript" src="{{ TINYMCE_JS_ROOT }}utils/mctabs.js"></script>
-  <script type="text/javascript" src="{{ TINYMCE_JS_ROOT }}utils/form_utils.js"></script>
-  <script type="text/javascript" src="{{ TINYMCE_JS_ROOT }}utils/validate.js"></script>
-  <style type="text/css">
-th{ text-align: right; background-color: #CCC; padding: 0px 5px; }
-th,td{ border-bottom: 1px solid #CCC; }
-    </style>
-</head>
-
-<body>
-<div id="class_choice">
-  Insert link to... 
-  {% for class in subclasses %}
-  <a href="{% url hyperlinks.views.get_form class.class_name %}">[ {{ class.get_name }} ]</a>
-  {% endfor %}
-</div>
-
-  {% block body %}
-  {% endblock %}
-  <input type="button" id="cancel" name="cancel" value="{#cancel}" onclick="tinyMCEPopup.close();" style="float:right;"/>
-</body>
+<!doctype html>
+<html>
+	<head>
+		<title>Insert Link</title>
+		<script src="{{ TINYMCE_JS_ROOT }}tiny_mce_popup.js"></script>
+		<script src="{{ TINYMCE_JS_ROOT }}utils/mctabs.js"></script>
+		<script src="{{ TINYMCE_JS_ROOT }}utils/form_utils.js"></script>
+		<script src="{{ TINYMCE_JS_ROOT }}utils/validate.js"></script>
+		<style>
+			th{ text-align: right; background-color: #CCC; padding: 0px 5px; }
+			th,td{ border-bottom: 1px solid #CCC; }
+		</style>
+	</head>
+	<body>
+		<div id="class_choice">
+			Insert link to...
+			{% for class in subclasses %}
+				<a href="{% url hyperlinks.views.get_form class.class_name %}">[ {{ class.get_name }} ]</a>
+			{% endfor %}
+		</div>
+		{% block body %}
+		{% endblock %}
+		<input type="button" id="cancel" name="cancel" value="{#cancel}" onclick="tinyMCEPopup.close();" style="float:right;"/>
+	</body>
 </html>

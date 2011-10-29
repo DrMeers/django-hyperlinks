@@ -1,0 +1,13 @@
+Fairly immature project, needs a lot of work.
+
+Installation notes to self:
+- url(r'^hyperlinks/', include('hyperlinks.urls')),
+- 'hyperlinks.middleware.HyperlinksMiddleware'
+- HYPERLINKS_USE_MODELS = True # if you want ExternalLink
+- HYPERLINKS_CLASSES = (
+    'hyperlinks.examples.BibleVerse',
+    'hyperlinks.examples.ExternalLink',
+    'content.links.PageLink',
+    )
+- FEINCMS_RICHTEXT_INIT_TEMPLATE = \
+    'hyperlinks/feincms/richtext/init_tinymce.html'

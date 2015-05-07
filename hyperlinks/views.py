@@ -7,9 +7,6 @@ from django.conf import settings
 from django.template import RequestContext
 import os
 
-# todo: fix harcoded js/tiny_mce
-TINYMCE_JS_ROOT = os.path.join(settings.MEDIA_URL, 'js/tiny_mce/')
-
 LINK_CLASSES = get_link_classes()
 
 def choose_class(request):
@@ -17,7 +14,6 @@ def choose_class(request):
         'hyperlinks/popup_choice.html',
         RequestContext(request, {
                 'PROTOCOL_NAME': PROTOCOL_NAME,
-                'TINYMCE_JS_ROOT': TINYMCE_JS_ROOT,
                 'subclasses': LINK_CLASSES,
                 'redirected': '_redirected' in request.GET,
             }))
@@ -25,7 +21,7 @@ def choose_class(request):
 def get_form(request, class_name, **kwargs):
     form = get_link_class(class_name)
 
-    context = RequestContext(request, {'TINYMCE_JS_ROOT': TINYMCE_JS_ROOT})
+    context = RequestContext(request, {})
 
     if request.method == 'POST':
         form = form(request.POST)

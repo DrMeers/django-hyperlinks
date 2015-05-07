@@ -2,7 +2,10 @@ from hyperlinks.settings import PROTOCOL_NAME, LINK_CLASS_PATHS
 from hyperlinks.forms import Hyperlink
 from django.http import QueryDict
 from django.core.exceptions import ImproperlyConfigured
-from django.utils.importlib import import_module
+try:
+    from importlib import import_module
+except ImportError:
+    from django.utils.importlib import import_module
 from django.conf import settings
 import re
 

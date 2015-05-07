@@ -1,11 +1,11 @@
-<!doctype html>
+{% load staticfiles %}{% load url from future %}<!doctype html>
 <html>
 	<head>
 		<title>Insert Link</title>
-		<script src="{{ TINYMCE_JS_ROOT }}tiny_mce_popup.js"></script>
-		<script src="{{ TINYMCE_JS_ROOT }}utils/mctabs.js"></script>
-		<script src="{{ TINYMCE_JS_ROOT }}utils/form_utils.js"></script>
-		<script src="{{ TINYMCE_JS_ROOT }}utils/validate.js"></script>
+		<script src="{% static 'js/tiny_mce/tiny_mce_popup.js' %}"></script>
+		<script src="{% static 'js/tiny_mce/utils/mctabs.js' %}"></script>
+		<script src="{% static 'js/tiny_mce/utils/form_utils.js' %}"></script>
+		<script src="{% static 'js/tiny_mce/utils/validate.js' %}"></script>
 		<style>
 			th{ text-align: right; background-color: #CCC; padding: 0px 5px; }
 			th,td{ border-bottom: 1px solid #CCC; }
@@ -15,7 +15,7 @@
 		<div id="class_choice">
 			Insert link to...
 			{% for class in subclasses %}
-				<a href="{% url hyperlinks.views.get_form class.class_name %}">[ {{ class.get_name }} ]</a>
+				<a href="{% url 'hyperlinks.views.get_form' class.class_name %}">[ {{ class.get_name }} ]</a>
 			{% endfor %}
 		</div>
 		{% block body %}

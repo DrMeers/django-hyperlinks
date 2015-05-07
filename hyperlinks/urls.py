@@ -1,5 +1,14 @@
-from django.conf.urls.defaults import *
-from django.views.generic.simple import direct_to_template
+try:
+    from django.conf.urls.defaults import patterns, url
+except ImportError:
+    from django.conf.urls import patterns, url
+try:
+    from django.views.generic.simple import direct_to_template
+except ImportError:
+    from django.shortcuts import render
+    def direct_to_template(request, *args, **kwargs):
+        kwargs['template_name'] = kwargs.pop('template')
+        return render(*args, **kwargs)
 
 urlpatterns = patterns(
     'hyperlinks.views',

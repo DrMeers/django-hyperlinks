@@ -1,5 +1,6 @@
 // based on advlink code
 {% load hyperlinks_tags %}
+{% load url from future %}
 
 (function() {
     tinymce.create('tinymce.plugins.DjangoHyperlinksPlugin', {
@@ -9,12 +10,12 @@
             // Register commands
             ed.addCommand('mceDjangoHyperlinks', function(ui, arg) {
                 var se = ed.selection;
-                var popup_url = '{% url hyperlinks.views.choose_class %}';
+                var popup_url = '{% url "hyperlinks.views.choose_class" %}';
                 // No selection and not in link
                 if (se.isCollapsed() && !ed.dom.getParent(se.getNode(), 'A')){
                     if(arg){
                         //insert new link
-                        popup_url = '{% url new_hyperlink_base_url %}' + arg + '/';
+                        popup_url = '{% url "new_hyperlink_base_url" %}' + arg + '/';
                     }
                     else return;
                 }
@@ -25,7 +26,7 @@
                     height : 400,
                     inline : 1
                 }, {
-//                    plugin_url : '{% url django_hyperlinks_tinymce.js %}'
+//                    plugin_url : '{% url "django_hyperlinks_tinymce.js" %}'
                 });
             });
 

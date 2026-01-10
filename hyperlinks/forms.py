@@ -92,6 +92,6 @@ class Hyperlink(forms.Form):
         for subclass in Hyperlink.__subclasses__():
             if subclass.__name__ == match.groups()[1]:
                 return subclass(QueryDict(match.groups()[2]))
-        raise Exception, 'No such Hyperlink subclass (%s)' % match.groups()[1]
+        raise Exception(f'No such Hyperlink subclass ({match.groups()[1]})')
 
 

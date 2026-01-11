@@ -1,6 +1,5 @@
 // based on advlink code
 {% load hyperlinks_tags %}
-{% load url from future %}
 
 (function() {
     tinymce.create('tinymce.plugins.DjangoHyperlinksPlugin', {

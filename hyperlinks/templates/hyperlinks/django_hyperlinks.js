@@ -24,8 +24,6 @@
                     width : 480,
                     height : 400,
                     inline : 1
-                }, {
-//                    plugin_url : '{% url "django_hyperlinks_tinymce.js" %}'
                 });
             });
 

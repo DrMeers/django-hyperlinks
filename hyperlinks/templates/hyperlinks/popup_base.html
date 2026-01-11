@@ -15,7 +15,7 @@
 		<div id="class_choice">
 			Insert link to...
 			{% for class in subclasses %}
-				<a href="{% url 'hyperlinks.views.get_form' class.class_name %}">[ {{ class.get_name }} ]</a>
+				<a href="{% url 'hyperlinks:get_form' class.class_name %}">[ {{ class.get_name }} ]</a>
 			{% endfor %}
 		</div>
 		{% block body %}

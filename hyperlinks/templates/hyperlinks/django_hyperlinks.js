@@ -9,12 +9,12 @@
             // Register commands
             ed.addCommand('mceDjangoHyperlinks', function(ui, arg) {
                 var se = ed.selection;
-                var popup_url = '{% url "hyperlinks.views.choose_class" %}';
+                var popup_url = '{% url "hyperlinks:choose_class" %}';
                 // No selection and not in link
                 if (se.isCollapsed() && !ed.dom.getParent(se.getNode(), 'A')){
                     if(arg){
                         //insert new link
-                        popup_url = '{% url "new_hyperlink_base_url" %}' + arg + '/';
+                        popup_url = '{% url "hyperlinks:new_hyperlink_base_url" %}' + arg + '/';
                     }
                     else return;
                 }

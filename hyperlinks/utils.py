@@ -51,7 +51,7 @@ def _render_link(match):
     try:
         cls = get_link_class(data['class_name'])
         link = cls(QueryDict(data['query_string']))
-        rendered = link.render(data['inner_html'])
+        rendered = link.render_link(data['inner_html'])
         if data['escape'] == '\\':
             # TODO: use smarter regex system to properly parse
             # and handle escaping; this is an ugly hack that could break...

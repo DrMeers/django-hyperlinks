@@ -69,7 +69,8 @@ class Hyperlink(forms.Form):
             self.get_query_string()
             )
 
-    def render(self, inner_html=''):
+    def render_link(self, inner_html=''):
+        """Render the hyperlink HTML. Named render_link to avoid conflict with Django 4.x form.render()"""
         assert self.is_valid(), 'Invalid form!'
         context = self.cleaned_data.copy()
         context['inner_html'] = inner_html

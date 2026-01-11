@@ -1,12 +1,15 @@
+from django.contrib.admin.views.decorators import staff_member_required
+from django.http import Http404
 from django.shortcuts import render
 
 from .forms import Hyperlink
 from .settings import PROTOCOL_NAME
-from .utils import get_link_class, get_link_classes
+from .utils import get_link_class, get_link_classes, NoSuchLinkClass
 
 LINK_CLASSES = get_link_classes()
 
 
+@staff_member_required
 def choose_class(request):
     return render(request, 'hyperlinks/popup_choice.html', {
         'PROTOCOL_NAME': PROTOCOL_NAME,
@@ -15,8 +18,12 @@ def choose_class(request):
     })
 
 
+@staff_member_required
 def get_form(request, class_name=None, **kwargs):
-    form = get_link_class(class_name)
+    try:
+        form = get_link_class(class_name)
+    except NoSuchLinkClass:
+        raise Http404(f"No such link class: {class_name}")
 
     context = {}
 

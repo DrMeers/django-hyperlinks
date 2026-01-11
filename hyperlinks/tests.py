@@ -60,13 +60,25 @@ class HyperlinkViewTest(TestCase):
     """Tests for hyperlink popup views."""
 
     def setUp(self):
+        from django.contrib.auth.models import User
         self.client = Client()
+        # Create staff user for authenticated access
+        self.staff_user = User.objects.create_user(
+            username='staff', password='testpass', is_staff=True)
+        self.client.login(username='staff', password='testpass')
 
     def test_choose_class_view(self):
-        """Choose class view should return 200."""
+        """Choose class view should return 200 for staff."""
         response = self.client.get('/hyperlinks/')
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Insert link to')
+
+    def test_choose_class_requires_staff(self):
+        """Choose class view should redirect non-staff to login."""
+        self.client.logout()
+        response = self.client.get('/hyperlinks/')
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/admin/login/', response.url)
 
     def test_get_form_view(self):
         """Get form view should return 200 and render form."""
@@ -74,6 +86,13 @@ class HyperlinkViewTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'dynamic_content')
         self.assertContains(response, 'Insert Link')
+
+    def test_get_form_requires_staff(self):
+        """Get form view should redirect non-staff to login."""
+        self.client.logout()
+        response = self.client.get('/hyperlinks/ExternalLink/')
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/admin/login/', response.url)
 
     def test_get_form_with_query_params(self):
         """Get form with query params should pre-select values."""
@@ -90,7 +109,6 @@ class HyperlinkViewTest(TestCase):
         self.assertContains(response, 'dynamic_content')
 
     def test_invalid_class_returns_404(self):
-        """Invalid class name should return appropriate error."""
+        """Invalid class name should return 404."""
         response = self.client.get('/hyperlinks/NonExistentClass/')
-        # Should return 404 or handle gracefully
-        self.assertIn(response.status_code, [404, 500])
+        self.assertEqual(response.status_code, 404)
